@@ -26,9 +26,11 @@ async function publish() {
     await fs.mkdir('.http-cache', { recursive: true });
     await fs.writeFile(cachePath, JSON.stringify([...cache]));
     await fs.writeFile('public/economy.json', JSON.stringify(data));
+    await fs.writeFile('public/index.html', '<!doctype html><meta charset=utf-8><title>Exile Desk Economy</title><a href=economy.json>Economy snapshot</a>');
     console.log(data.league, data.items.length, 'prices');
   } finally {
     server.close();
   }
 }
 publish().catch(error => { console.error(error); process.exitCode = 1; });
+
